@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Snake</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="hud">
+      <div class="scores">
+        <span class="label">Score</span>
+        <strong id="score">0</strong>
+      </div>
+      <div class="scores">
+        <span class="label">Best</span>
+        <strong id="best">0</strong>
+      </div>
+      <button type="button" id="btn-pause" class="btn" aria-pressed="false">Pause</button>
+    </header>
+
+    <div class="stage-wrap">
+      <canvas id="game" width="400" height="400" aria-label="Snake game board"></canvas>
+      <div id="overlay" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="overlay-title">
+        <div class="panel">
+          <h2 id="overlay-title">Snake</h2>
+          <p id="overlay-msg" class="msg">Press Start or Space to play.</p>
+          <div class="overlay-actions">
+            <button type="button" id="btn-start" class="btn btn-primary">Start</button>
+            <button type="button" id="btn-restart" class="btn hidden">Play again</button>
+          </div>
+          <p class="hint">Arrows or WASD · Space to pause</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="mobile-controls" aria-hidden="true">
+      <div class="dpad">
+        <button type="button" class="pad up" data-dir="up" aria-label="Up">▲</button>
+        <button type="button" class="pad left" data-dir="left" aria-label="Left">◀</button>
+        <button type="button" class="pad right" data-dir="right" aria-label="Right">▶</button>
+        <button type="button" class="pad down" data-dir="down" aria-label="Down">▼</button>
+      </div>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
